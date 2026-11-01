@@ -1,0 +1,71 @@
+[package]
+name = "ghelper-acer"
+version = "1.0.0"
+edition = "2021"
+license-file = "../LICENSE"
+publish = false
+
+[[bin]]
+name = "GHelperAcer"
+path = "src/main.rs"
+
+# Command line client, built only with the `cli` feature
+[[bin]]
+name = "ghacer"
+path = "src/bin/ghacer.rs"
+required-features = ["cli"]
+
+[dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Wmi",
+    "Win32_System_Variant",
+    "Win32_System_Ole",
+    "Win32_System_Rpc",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Shell",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Graphics_Dwm",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_TaskScheduler",
+    "Win32_System_RemoteDesktop",
+    "Win32_Devices_Display",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "System_Power",
+] }
+
+[features]
+# Only for trying the UI under Wine on Linux, which lacks the Windows power mode exports
+wine = []
+# Only for verifying a build on the device: records every Acer WMI call in %APPDATA%\GHelperAcer\trace.log
+trace = []
+# A named pipe for commands, and the ghacer.exe client that sends them (see README)
+cli = []
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

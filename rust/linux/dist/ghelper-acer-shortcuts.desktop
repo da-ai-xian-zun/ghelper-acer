@@ -1,0 +1,64 @@
+[Desktop Entry]
+Type=Application
+Name=G-Helper Acer
+Icon=ghelper-acer
+StartupNotify=false
+X-KDE-GlobalShortcutType=Service
+Actions=ModeNext;ModePrev;Window;ScreenToggle;ModeQuiet;ModeBalanced;ModeTurbo;ModePerformance;ModeEco;KeyboardUp;KeyboardDown
+
+# The Windows app's default hotkeys; change them in System Settings > Keyboard > Shortcuts > G-Helper Acer
+
+[Desktop Action ModeNext]
+Name=下一个性能模式
+Exec=ghacer key mode-next
+X-KDE-Shortcuts=Ctrl+Shift+F5
+
+[Desktop Action ModePrev]
+Name=上一个性能模式
+Exec=ghacer key mode-prev
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F5
+
+[Desktop Action Window]
+Name=打开或关闭面板
+Exec=ghacer key window
+X-KDE-Shortcuts=Ctrl+Shift+F12
+
+[Desktop Action ScreenToggle]
+Name=切换刷新率
+Exec=ghacer key screen-toggle
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F13
+
+[Desktop Action ModeQuiet]
+Name=安静模式
+Exec=ghacer key mode 2
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F16
+
+[Desktop Action ModeBalanced]
+Name=平衡模式
+Exec=ghacer key mode 0
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F17
+
+[Desktop Action ModeTurbo]
+Name=极速模式
+Exec=ghacer key mode 1
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F18
+
+[Desktop Action ModePerformance]
+Name=性能模式
+Exec=ghacer key mode 3
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F19
+
+[Desktop Action ModeEco]
+Name=节能模式
+Exec=ghacer key mode 4
+X-KDE-Shortcuts=Ctrl+Shift+Alt+F20
+
+[Desktop Action KeyboardUp]
+Name=键盘背光调亮
+Exec=ghacer key kb-up
+X-KDE-Shortcuts=Shift+Volume Up
+
+[Desktop Action KeyboardDown]
+Name=键盘背光调暗
+Exec=ghacer key kb-down
+X-KDE-Shortcuts=Shift+Volume Down

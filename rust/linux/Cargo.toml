@@ -1,0 +1,29 @@
+[package]
+name = "ghelper-acer-linux"
+version = "1.0.0"
+edition = "2021"
+license-file = "../../LICENSE"
+publish = false
+
+# The service, run by systemd as root
+[[bin]]
+name = "ghelper-acerd"
+path = "src/main.rs"
+
+# Command line client, used by the Plasma widget and keyboard shortcuts
+[[bin]]
+name = "ghacer"
+path = "src/bin/ghacer.rs"
+
+# No dependencies: only the Rust standard library
+
+[features]
+# Only for verifying a build on the device: records every hardware file write in /var/lib/ghelper-acer/trace.log
+trace = []
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

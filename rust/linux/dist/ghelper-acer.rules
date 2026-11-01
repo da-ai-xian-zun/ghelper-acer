@@ -1,0 +1,8 @@
+// Members of the ghelper-acer group may start the service without a password: the widget's 启动 button, after 退出.
+// install.sh copies this to /etc/polkit-1/rules.d/50-ghelper-acer.rules.
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && action.lookup("unit") == "ghelper-acer.service" &&
+        action.lookup("verb") == "start" && subject.isInGroup("ghelper-acer")) {
+        return polkit.Result.YES;
+    }
+});

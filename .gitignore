@@ -1,0 +1,38 @@
+# Build output
+**/bin/
+**/obj/
+/publish/
+/publish_v31/
+/artifacts/
+TestResults/
+*.zip
+
+# Local diagnostic output
+tests/**/wmi_test_results.txt
+tests/**/ps_test_output.txt
+tests/**/wmi_test_output.txt
+tests/**/wmi_test/ps_test_output.txt
+
+# IDE and local tooling
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+.DS_Store
+Thumbs.db
+.qoder/
+agent-tools/
+mcps/
+
+# Rust build output
+/rust/target/
+/rust/linux/target/
+# Kernel module build output: only the sources are kept
+/rust/linux/kmod/*
+!/rust/linux/kmod/ghelper_acer.c
+!/rust/linux/kmod/Kbuild
+!/rust/linux/kmod/dkms.conf
+# Rust sources: the ghacer clients live in bin/ folders, which the build output rule above ignores
+!/rust/src/bin/
+!/rust/linux/src/bin/

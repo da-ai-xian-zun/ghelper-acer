@@ -1,0 +1,22 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "G-Helper Acer"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Performance modes, fan curves, keyboard lighting and refresh rate for the Acer Nitro AN16-41",
+        "Description[zh_CN]": "性能模式、风扇曲线、键盘灯和刷新率（Acer Nitro AN16-41）",
+        "Icon": "ghelper-acer",
+        "Id": "local.ghelperacer",
+        "License": "GPL-3.0",
+        "Name": "G-Helper Acer",
+        "Version": "1.0.0",
+        "EnabledByDefault": true
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-NotificationArea": "true",
+    "X-Plasma-NotificationAreaCategory": "Hardware"
+}

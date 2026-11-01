@@ -1,0 +1,19 @@
+[Unit]
+Description=G-Helper Acer (performance modes, fan curves, keyboard lighting)
+
+[Service]
+Type=simple
+# The ghelper_acer module, whose files the service writes; udev also loads it at boot, but maybe later
+ExecStartPre=-/usr/sbin/modprobe ghelper_acer
+ExecStart=/usr/local/bin/ghelper-acerd
+# Hands the fans back to the EC however the service stopped
+ExecStopPost=/usr/local/bin/ghelper-acerd --auto-fans
+# A crash restarts it; 退出 (ghacer quit) stops it
+Restart=on-failure
+RestartSec=3
+StateDirectory=ghelper-acer
+RuntimeDirectory=ghelper-acer
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target
