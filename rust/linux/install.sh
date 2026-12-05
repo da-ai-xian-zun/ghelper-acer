@@ -72,7 +72,8 @@ install -D -m 644 dist/ghelper-acer-shortcuts.desktop "$HOME/.local/share/kgloba
 say "Starting the service, and at every boot (untick 开机自启 in the widget to stop that)"
 sudo systemctl enable --now ghelper-acer.service
 
-if [ ! -e /sys/bus/wmi/devices/7A4DDFE7-5B5D-40B4-8595-4408E0CC7F56/fan_speed ]; then
+# 6.12 names the device by its GUID alone, 7.2 appends the instance number (-11 on the AN16-41)
+if ! ls /sys/bus/wmi/devices/7A4DDFE7-5B5D-40B4-8595-4408E0CC7F56*/fan_speed >/dev/null 2>&1; then
     say "Warning: the ghelper_acer module did not start"
     echo "It only starts on the Acer Nitro AN16-41 (see sudo dmesg). The service keeps running without it."
 fi

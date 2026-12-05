@@ -8,7 +8,8 @@ use std::path::{Path, PathBuf};
 
 use crate::util::{self, sys};
 
-const DEVICE: &str = "/sys/bus/wmi/devices/7A4DDFE7-5B5D-40B4-8595-4408E0CC7F56";
+const GAMING_GUID: &str = "7A4DDFE7-5B5D-40B4-8595-4408E0CC7F56";
+const WMI_DEVICES: &str = "/sys/bus/wmi/devices";
 // amd_pmf's: the AMD power slider, which the Windows power mode moves
 const PLATFORM_PROFILE: &str = "/sys/firmware/acpi/platform_profile";
 const HWMON: &str = "/sys/class/hwmon";
@@ -35,6 +36,22 @@ macro_rules! trace {
             trace_line(&format!($($arg)*));
         }
     };
+}
+
+/// The gaming WMI device's directory, found by GUID. 6.12 names a single-instance device by its GUID
+/// alone; 7.2 appends the instance number ("-11" on the AN16-41), so a fixed name breaks there. Without
+/// the module the plain GUID path is returned and the writes fail as before.
+fn device() -> PathBuf {
+    let dir = sys(WMI_DEVICES);
+    if let Ok(entries) = std::fs::read_dir(&dir) {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            if name.to_string_lossy().strip_prefix(GAMING_GUID).is_some_and(|rest| rest.is_empty() || rest.starts_with('-')) {
+                return entry.path();
+            }
+        }
+    }
+    dir.join(GAMING_GUID)
 }
 
 fn trace_line(line: &str) {
@@ -66,7 +83,7 @@ impl Hw {
 
     /// The module is loaded: the mode, fans and keyboard can be set.
     pub fn loaded(&self) -> bool {
-        sys(DEVICE).join("fan_speed").exists()
+        device().join("fan_speed").exists()
     }
 
     pub fn platform_profile(&self) -> Option<String> {
@@ -76,7 +93,7 @@ impl Hw {
     /// Applies a performance mode; 极速 and 节能 fall back to 性能 and 平衡 where the firmware refuses them (on
     /// battery), as acer.rs does.
     pub fn set_mode(&mut self, mode: i32) {
-        let path = sys(DEVICE).join("profile");
+        let path = device().join("profile");
         if !write(&path, mode_profile(mode)) {
             let fallback = match mode {
                 1 => 3,
@@ -91,7 +108,7 @@ impl Hw {
 
     /// Both fans in percent; 0 hands that fan back to EC automatic control, it does not stop it.
     pub fn set_fans(&mut self, cpu: i32, gpu: i32) {
-        write(&sys(DEVICE).join("fan_speed"), &format!("{},{}", cpu.clamp(0, 100), gpu.clamp(0, 100)));
+        write(&device().join("fan_speed"), &format!("{},{}", cpu.clamp(0, 100), gpu.clamp(0, 100)));
     }
 
     pub fn auto_fans(&mut self) {
@@ -128,7 +145,7 @@ impl Hw {
     /// One static color on all four zones, which `zones` enables first (as acer.rs does at startup, plug and
     /// unplug, resume and screen on). As on Windows, the level scales the color.
     pub fn keyboard(&mut self, zones: bool, (r, g, b): (u8, u8, u8)) {
-        let device = sys(DEVICE);
+        let device = device();
         if zones {
             write(&device.join("kb_zones"), "1");
         }
@@ -137,7 +154,7 @@ impl Hw {
 
     /// The firmware's keyboard backlight timeout: off after 30 seconds without a key press, on again at the next one.
     pub fn keyboard_timeout(&mut self, on: bool) {
-        write(&sys(DEVICE).join("kb_timeout"), if on { "1" } else { "0" });
+        write(&device().join("kb_timeout"), if on { "1" } else { "0" });
     }
 
     /// The counterpart of the Windows power mode (best performance for 极速, best power efficiency for 安静,

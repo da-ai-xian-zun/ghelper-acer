@@ -9,7 +9,8 @@
  * has it). The keyboard backlight timeout is a method of APGeAction, another Acer GUID, which it calls by
  * GUID as acer_wmi does.
  *
- * Write-only files in /sys/bus/wmi/devices/7A4DDFE7-5B5D-40B4-8595-4408E0CC7F56/:
+ * Write-only files in the gaming WMI device's directory, /sys/bus/wmi/devices/7A4DDFE7-5B5D-40B4-8595-
+ * 4408E0CC7F56 on 6.12, with the instance number appended (-11) on 7.2:
  *   profile    quiet, balanced, performance, turbo or eco: SetGamingMiscSetting, else SetGamingProfile
  *   fan_speed  "cpu,gpu" in percent; 0 hands that fan back to EC automatic control
  *   kb_zones   1: GetGamingSysInfo(0), then SetGamingLED enables the four keyboard zones
